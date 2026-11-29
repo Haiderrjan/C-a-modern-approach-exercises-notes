@@ -29,7 +29,7 @@ int main(void) {
 
         value = fabs(oldY - y);
 
-        if (value < 0.00001) {
+        if (value < 0.00001 * y) {
             printf("Square root: %f\n", y);
             break;
         }
