@@ -22,11 +22,18 @@ factorial, not necessarily the exact value.
 ### Solution
 See `main.c`.
 
-(a) 7  
-(b) 13  
-(c) 20  
-(d) 20  
-(e) 34  
-(f) 170  
-(g) 1754 
+(a) `short` = 7
+
+(b) `int` = 12
+
+(c) `long` = 20
+
+(d) `long long` = 20
+
+(e) `float` = 34
+
+(f) `double` = 170
+
+(g) `long double` = 1754
+
  

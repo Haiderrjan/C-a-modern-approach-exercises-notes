@@ -2,9 +2,9 @@
 
 int main(void) {
 
-    int num;
-    int sum;
-    int fac = 1;
+     int num;
+
+     int fac = 1;
 
     printf("Enter a positive integer: ");
     scanf("%d", &num);
