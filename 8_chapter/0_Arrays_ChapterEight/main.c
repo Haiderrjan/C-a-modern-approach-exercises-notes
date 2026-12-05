@@ -3,26 +3,43 @@
 #define SIZE  (sizeof (fib_numbers) / sizeof (fib_numbers[0]))
 
 int main(void) {
+    const int segments[10][7] = {
+        {1, 1, 1, 1, 1, 1, 0},
+        {0, 1, 1, 0, 0, 0, 0},
+        {1, 1, 0, 1, 1, 0, 1},
+        {1, 1, 1, 1, 0, 0, 1},
+        {0, 1, 1, 0, 0, 1, 1},
+        {1, 0, 1, 1, 0, 1, 1},
+        {1, 0, 1, 1, 1, 1, 1},
+        {1, 1, 1, 0, 0, 0, 0},
+        {1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 0, 1, 1}
+    };
 
-    long long num;
-    long long fib_numbers[40] = {0, 1};
+    const int segment[10][7] = {
+        {1, 1, 1, 1, 1, 1},
+        {0,1,1},
+        {1, 1, 0, 1, 1, 0, 1},
+        {1, 1, 1, 1, 0, 0, 1},
+        {0, 1, 1, 0, 0, 1, 1},
+        {1, 0, 1, 1, 0, 1, 1},
+        {1, 0, 1, 1, 1, 1, 1},
+        {1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 0, 1, 1}
+    };
 
-    int i = 0;
-    int a = 0;
 
-    if (fib_numbers[0] >= 0 && fib_numbers[1] >= 0) {
-        printf("%d: %lld\n", i, fib_numbers[i]);
-        i++;
-        printf("%d: %lld\n", i, fib_numbers[i]);
-        i++;
+
+    for (int i = 0; i < 10; i++ ) {
+        for (int j = 0; j < 7; j++) {
+            printf("%d",segment[i][j]);
+        }
+        printf("\n");
     }
 
-    while (i <= SIZE) {
-        num = fib_numbers[i - 1] + fib_numbers[i - 2];
-        fib_numbers[i] = num;
-        printf("%d: %lld\n", i, fib_numbers[i]);
-        i++;
-    }
+
+
     return 0;
 }
 
