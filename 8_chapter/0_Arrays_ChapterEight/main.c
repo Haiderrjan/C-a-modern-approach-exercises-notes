@@ -1,31 +1,28 @@
 #include <stdio.h>
 
+#define SIZE  (sizeof (fib_numbers) / sizeof (fib_numbers[0]))
 
 int main(void) {
 
+    long long num;
+    long long fib_numbers[40] = {0, 1};
 
-    int i;
-    int n;
+    int i = 0;
+    int a = 0;
 
-    printf("How many numbers do you want to reverse: ");
-    scanf("%d", &n);
-
-    int a[n];
-
-    printf("Enter a %d numbers: ",n);
-
-    for (i = 0; i < n; i++) {
-        scanf("%d", &a[i]);
+    if (fib_numbers[0] >= 0 && fib_numbers[1] >= 0) {
+        printf("%d: %lld\n", i, fib_numbers[i]);
+        i++;
+        printf("%d: %lld\n", i, fib_numbers[i]);
+        i++;
     }
 
-    printf("In reverse order: ");
-
-    for (i = n - 1; i >= 0; i--) {
-        printf(" %d", a[i]);
+    while (i <= SIZE) {
+        num = fib_numbers[i - 1] + fib_numbers[i - 2];
+        fib_numbers[i] = num;
+        printf("%d: %lld\n", i, fib_numbers[i]);
+        i++;
     }
-    printf("\n");
-
-
     return 0;
 }
 
@@ -125,10 +122,6 @@ int main(void) {
 // }
 
 
-
-
-
-
 //deal.c /* Deals a random hand of cards */
 
 // #include <stdio.h>
@@ -166,4 +159,28 @@ int main(void) {
 //     }
 // }
 //
+// printf("\n");
+
+
+// reverse.2.c
+
+// int i;
+// int n;
+//
+// printf("How many numbers do you want to reverse: ");
+// scanf("%d", &n);
+//
+// int a[n];
+//
+// printf("Enter a %d numbers: ",n);
+//
+// for (i = 0; i < n; i++) {
+//     scanf("%d", &a[i]);
+// }
+//
+// printf("In reverse order: ");
+//
+// for (i = n - 1; i >= 0; i--) {
+//     printf(" %d", a[i]);
+// }
 // printf("\n");
