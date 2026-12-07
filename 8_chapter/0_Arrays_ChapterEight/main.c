@@ -1,12 +1,53 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #define SIZE  (sizeof (fib_numbers) / sizeof (fib_numbers[0]))
 
+
+#define SIZEROW (sizeof (temperature_readings) / sizeof (temperature_readings[0]))
+#define SIZECOLUMN  (sizeof (temperature_readings) / sizeof (temperature_readings[0]))
+
+
 int main(void) {
-    int temperature_readings[30][24];
+    float temperature_readings[30][24];
+    float average_tempDaysOfMonth[30];
 
-    
+    float addTemp = 0.0f;
+    float avgMonthTemp;
+    float ranTemp;
 
+    srand((unsigned) time(NULL));
+
+    for (int i = 0; i < 30; i++) {
+        for (int j = 0; j < 24; j++) {
+            ranTemp = rand() % 50 + 1;
+            temperature_readings[i][j] = ranTemp;
+        }
+    }
+
+    for (int i = 0; i < 30; i++) {
+        float sum = 0;
+        for (int j = 0; j < 24; j++) {
+            sum = sum + temperature_readings[i][j];
+        }
+
+        printf("sum: %2.f\n",sum);
+        sum = sum / 24;
+        average_tempDaysOfMonth[i] = sum;
+        printf("average temp for day %d: %.2f\n", i, average_tempDaysOfMonth[i]);
+    }
+
+
+
+    for (int i = 0; i < 30; i++) {
+        addTemp += average_tempDaysOfMonth[i];
+    }
+
+    avgMonthTemp = addTemp / 30.0f;
+
+    printf("---------------\n");
+    printf("average of temp month: %.2f\n", avgMonthTemp);
 
     return 0;
 }
