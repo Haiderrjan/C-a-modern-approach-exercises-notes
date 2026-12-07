@@ -5,49 +5,27 @@
 #define SIZE  (sizeof (fib_numbers) / sizeof (fib_numbers[0]))
 
 
-#define SIZEROW (sizeof (temperature_readings) / sizeof (temperature_readings[0]))
-#define SIZECOLUMN  (sizeof (temperature_readings) / sizeof (temperature_readings[0]))
-
+#define  ROW 8
+#define  COLUMN 8
 
 int main(void) {
-    float temperature_readings[30][24];
-    float average_tempDaysOfMonth[30];
+    char checker_board[ROW][COLUMN];
 
-    float addTemp = 0.0f;
-    float avgMonthTemp;
-    float ranTemp;
+    for (int i = 0; i < ROW; i++) {
+        for (int j = 0; j < COLUMN; j++) {
+            if ((i + j) % 2 == 0) {
+                checker_board[i][j] = 'B';
+            } else {
+                checker_board[i][j] = 'R';
+            }
 
-    srand((unsigned) time(NULL));
-
-    for (int i = 0; i < 30; i++) {
-        for (int j = 0; j < 24; j++) {
-            ranTemp = rand() % 50 + 1;
-            temperature_readings[i][j] = ranTemp;
+            printf("%c ", checker_board[i][j]);
         }
-    }
-
-    for (int i = 0; i < 30; i++) {
-        float sum = 0;
-        for (int j = 0; j < 24; j++) {
-            sum = sum + temperature_readings[i][j];
-        }
-
-        printf("sum: %2.f\n",sum);
-        sum = sum / 24;
-        average_tempDaysOfMonth[i] = sum;
-        printf("average temp for day %d: %.2f\n", i, average_tempDaysOfMonth[i]);
+        printf("\n");
     }
 
 
-
-    for (int i = 0; i < 30; i++) {
-        addTemp += average_tempDaysOfMonth[i];
-    }
-
-    avgMonthTemp = addTemp / 30.0f;
-
-    printf("---------------\n");
-    printf("average of temp month: %.2f\n", avgMonthTemp);
+    checker_board[8][8];
 
     return 0;
 }
