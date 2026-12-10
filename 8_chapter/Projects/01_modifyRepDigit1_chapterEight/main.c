@@ -3,7 +3,7 @@
 
 int main(void) {
     bool digit_seen[10] = {false};
-    int digit_add[10] = {[0] = 11};
+    int digit_add[10] = {[0] = 10};
 
     int digit;
     long n;
@@ -14,18 +14,10 @@ int main(void) {
     scanf("%ld", &n);
 
     while (n > 0) {
-
-        if (n == '\n') {
-            break;
-        }
         digit = n % 10;
-        printf("%d\n", digit);
-
-
 
         if (digit_seen[digit]) {
             digit_add[digit] = digit;
-            printf("in heree\n");
         }
 
         digit_seen[digit] = true;
@@ -33,13 +25,13 @@ int main(void) {
     }
     printf("repeated digits (s): ");
 
-
     for (int i = 0; i < 10; i++) {
         if (digit_add[i] == i && digit_seen[i]) {
             printf("%d ", digit_add[i]);
         }
     }
 
+    printf("\n");
 
     return 0;
 }
