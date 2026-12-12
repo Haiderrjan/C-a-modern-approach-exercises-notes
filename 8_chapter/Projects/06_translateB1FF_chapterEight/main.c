@@ -1,35 +1,24 @@
 #include <stdio.h>
 #include <ctype.h>
 
-#define SIZE (int) (sizeof (a) / sizeof (a [0]))
+#define MAX_SIZE 255;
 
 
 int main(void) {
     char msg;
     int i = 0;
-    char aa;
-
-
+    int a[255] = {0};
+    int arrSize = 0;
 
     printf("Enter a message: ");
-
-
+    scanf("%c", &msg);
 
     for (;;) {
+        if (msg == '\n') {
+            break;
+        }
 
-        char a[i];
-        msg = getchar();
-
-
-
-
-            a[i] = toupper(msg);
-        printf("index %d of ascii: %d\n",i, a[i]);
-
-
-
-
-
+        a[i] = toupper(msg);
 
         switch (a[i]) {
             case 'A':
@@ -55,18 +44,24 @@ int main(void) {
                 break;
         }
 
-
-        if (msg == '\n') {
-            printf("in B1FF-Speak: \n");
-            for (int j = 0; j < SIZE; j++) {
-                printf(" %c ", a[j]);
-            }
-            break;
-        }
-
+        scanf("%c", &msg);
         i++;
-
+        arrSize++;
     }
+
+    printf("\n");
+    printf("in B1FF-Speak: ");
+
+    for (int j = 0; j < arrSize; j++) {
+        printf("%c", a[j]);
+    }
+
+    if (arrSize == 0) {
+        printf("No message was entered to translate to B1FF-SPEAK :(");
+    } else {
+        printf("!!!!!!!!!!\n");
+    }
+
 
     return 0;
 }
