@@ -11,7 +11,7 @@ int main(void) {
     int sumColumns = 0;
 
     for (int i = 0; i < 5;i++) {
-        printf("enter row %d: ",i);
+        printf("enter row %d: ",i + 1);
         for (int j = 0; j < 5; j++) {
             scanf("%d", &num[i][j]);
         }
