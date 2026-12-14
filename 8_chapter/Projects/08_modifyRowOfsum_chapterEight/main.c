@@ -29,7 +29,7 @@ int main(void) {
             totalScore += num[i][j];
         }
         avgStudents = (double) totalScore / 5;
-        printf("Student %d:\n",i + 1);
+        printf("Student %d:\n", i + 1);
         printf("Total Score: %d, Average:  %.2lf\n", totalScore, avgStudents);
         totalScore = 0;
     }
@@ -66,6 +66,7 @@ int main(void) {
 }
 
 
+// example:
 // int num[5][5] = {
 //     {85, 90, 67, 89, 56},
 //     {89, 90, 95, 87, 88},
