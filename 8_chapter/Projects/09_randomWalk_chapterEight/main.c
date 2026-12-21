@@ -10,10 +10,13 @@ int main(void) {
     int walk[ROW][COLUMN];
     int num;
 
-    int alpha[26] = {
+
+    // Can not be changed
+    const int alpha[26] = {
         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
         'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
     };
+
 
     int down = 0;
     int right = 0;
@@ -21,9 +24,8 @@ int main(void) {
 
     srand((unsigned) time(NULL));
 
-
+    // loops multidimensional array with all dots
     for (int i = 0; i < ROW; i++) {
-        // loops multidimensional array with all dots
         for (int j = 0; j < COLUMN; j++) {
             walk[i][j] = '.';
             printf("%c ", walk[i][j]);
@@ -119,9 +121,8 @@ int main(void) {
     printf("\n----------------\n");
     printf("\n");
 
-
+    // loops multi dimensional array again
     for (int i = 0; i < ROW; i++) {
-        // loops multi dimensional array again
         for (int j = 0; j < COLUMN; j++) {
             printf("%c ", walk[i][j]);
         }
