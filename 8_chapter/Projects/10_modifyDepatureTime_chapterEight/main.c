@@ -22,6 +22,11 @@ int main(void) {
     d8 = 1305;
 
 
+    int depatureTimes[8] = {480,583,679,767,840,945,1140,1305};
+
+    depatureTimes[8];
+
+
     printf("Enter A 24-hour time: ");
     scanf("%d:%d", &hour, &min);
 
