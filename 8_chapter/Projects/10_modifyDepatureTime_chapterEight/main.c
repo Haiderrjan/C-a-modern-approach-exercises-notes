@@ -76,14 +76,54 @@ int main(void) {
             closestTime = closestTime * -1;
         }
 
+
         if (closestTime > timeLeftover) {
             closestTime = timeLeftover;
         }
 
 
+        if (closestTime == (depatureTimes[i] - time) * - 1 ) {
+            int hour1;
+            int min1;
+            int hour2;
+            int min2;
+
+            hour1 = depatureTimes[i] / 60;
+            min1 = depatureTimes[i]  % 60;
+
+            hour2 = arrivalTimes[i] / 60;
+            min2 = arrivalTimes[i]  % 60;
+
+            printf("Closest departure time is %d:%.2d a.m, Arriving at %d:%.2d a.m. \n",hour1,min1,hour2,min2);
+            break;
+
+        }
         timeLeftover = depatureTimes[i] - time;
-        printf(" time leftover: %d\n",timeLeftover);
     }
+
+
+    int checking;
+
+
+
+    // 8:00 am 480 min
+    // 9:43 am 583 min
+    // 11:19 am 679 min
+    // 12:47 pm 767 min
+    // 2:00 pm 840 min
+    // 3:45 pm 945 min
+    // 7:00 pm 1140 min
+    // 9:45 pm 1305 min
+
+    // 10:16 am 616 min
+    // 11:52 am 712 min
+    // 1:31  am 91  min
+    // 3:00  pm 180 min
+    // 4:08  pm 248 min
+    // 5:55  pm 355 min
+    // 9:20  pm 560 min
+    // 11:58 pm 718 min
+
 
     compare = d2 - time;
     d2a = compare;
@@ -227,23 +267,7 @@ int main(void) {
 
 
 
-// 8:00 am 480 min
-// 9:43 am 583 min
-// 11:19 am 679 min
-// 12:47 pm 767 min
-// 2:00 pm 840 min
-// 3:45 pm 945 min
-// 7:00 pm 1140 min
-// 9:45 pm 1305 min
 
-// 10:16 am 616 min
-// 11:52 am 712 min
-// 1:31  am 91  min
-// 3:00  pm 180 min
-// 4:08  pm 248 min
-// 5:55  pm 355 min
-// 9:20  pm 560 min
-// 11:58 pm 718 min
 
 // 136 min
 //
